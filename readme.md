@@ -65,3 +65,5 @@ npm run build
 # 🚀 Deploy to GitHub Pages
 npm run deploy
 ```
+
+<p class="me!">Made with love with jjitmub 😏</p>
