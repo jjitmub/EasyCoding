@@ -1,29 +1,71 @@
+
 {
   "name": "easycoding",
   "private": true,
   "version": "0.1.0",
   "description": "🐹 A mini-Scratch for everyone! Drag blocks, build scripts, and watch your ideas come to life.",
-  "author": "jjitmub",
+  "author": "jjitmub <jjitmub@users.noreply.github.com>",
   "license": "Apache-2.0",
   "homepage": "https://jjitmub.github.io/EasyCoding",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjitmub/EasyCoding.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jjitmub/EasyCoding/issues"
+  },
   "keywords": [
     "scratch",
     "visual-programming",
     "education",
     "react",
     "blocks",
-    "easycoding"
+    "easycoding",
+    "drag-and-drop",
+    "learn-to-code",
+    "kids",
+    "stem",
+    "blockly",
+    "webpack",
+    "html-webpack-plugin",
+    "mini-scratch"
   ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
   "scripts": {
     "start": "webpack serve --mode development --open",
     "dev": "webpack serve --mode development --open",
     "build": "webpack --mode production",
+    "build:dev": "webpack --mode development",
+    "watch": "webpack --mode development --watch",
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "lint": "eslint src --ext .js,.jsx",
+    "lint:fix": "eslint src --ext .js,.jsx --fix",
+    "format": "prettier --write \"src/**/*.{js,jsx,css,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,css,json,md}\"",
+    "test": "echo \"🥩 no tests yet — beef stick says soon!\" && exit 0"
   },
   "dependencies": {
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "prop-types": "^15.8.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -31,11 +73,47 @@
     "@babel/preset-react": "^7.24.7",
     "babel-loader": "^9.1.3",
     "css-loader": "^7.1.2",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.35.0",
+    "eslint-plugin-react-hooks": "^4.6.2",
     "gh-pages": "^6.1.1",
     "html-webpack-plugin": "^5.6.0",
+    "mini-css-extract-plugin": "^2.9.1",
+    "prettier": "^3.3.3",
+    "rimraf": "^6.0.1",
     "style-loader": "^4.0.0",
     "webpack": "^5.94.0",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.1.0"
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2021": true
+    },
+    "extends": [
+      "eslint:recommended",
+      "plugin:react/recommended",
+      "plugin:react-hooks/recommended"
+    ],
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module",
+      "ecmaFeatures": {
+        "jsx": true
+      }
+    },
+    "settings": {
+      "react": {
+        "version": "detect"
+      }
+    }
+  },
+  "prettier": {
+    "semi": true,
+    "singleQuote": false,
+    "trailingComma": "es5",
+    "printWidth": 80,
+    "tabWidth": 2
   }
 }
