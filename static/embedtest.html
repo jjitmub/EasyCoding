@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐹 EasyCoding — Embed Test</title>
+    <style>
+      :root {
+        --bg: #0f1020;
+        --card: #1a1c33;
+        --accent: #ffab19;
+        --text: #f5f5ff;
+        --muted: #9aa0c3;
+        --ok: #7ee787;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: radial-gradient(1200px 600px at 20% 0%, #20234a 0%, var(--bg) 60%);
+        color: var(--text);
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 860px;
+        background: var(--card);
+        border: 1px solid #2c2f55;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      }
+      h1 { margin: 0 0 6px; font-size: 1.6rem; }
+      p.sub { margin: 0 0 20px; color: var(--muted); }
+      .frame-box {
+        border: 2px dashed #3a3f73;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        margin-bottom: 20px;
+      }
+      iframe { display: block; width: 100%; height: 420px; border: 0; }
+      .slugs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+      .slug {
+        font: inherit;
+        cursor: pointer;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid #3a3f73;
+        background: #25284a;
+        color: var(--text);
+        transition: background 0.15s ease, transform 0.08s ease;
+      }
+      .slug:hover { background: #2f3360; }
+      .slug:active { transform: translateY(1px); }
+      .slug.active {
+        background: var(--accent);
+        color: #1a1c33;
+        border-color: var(--accent);
+        font-weight: 700;
+      }
+      .note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+      code { background: #25284a; padding: 2px 6px; border-radius: 6px; font-size: 0.82rem; }
+      #current { color: var(--ok); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🐹 EasyCoding — Embed Test</h1>
+      <p class="sub">Slug URL switching! Click a slug to load it in the iframe. 🔗✨</p>
+
+      <!-- 🔗 Slug picker -->
+      <div class="slugs" id="slugs">
+        <button class="slug" data-slug="#1">#1</button>
+        <button class="slug" data-slug="#2">#2</button>
+        <button class="slug" data-slug="#3">#3</button>
+        <button class="slug" data-slug="#play">#play</button>
+        <button class="slug" data-slug="">🏠 root</button>
+      </div>
+
+      <!-- 🖼️ iframe -->
+      <div class="frame-box">
+        <iframe
+          id="frame"
+          src="./#1"
+          title="🐹 EasyCoding app"
+          loading="lazy"
+          allow="fullscreen"
+        ></iframe>
+      </div>
+
+      <p class="note">
+        🔗 Current slug: <span id="current">#1</span><br />
+        🌍 <code>https://jjitmub.github.io/EasyCoding/#1</code>
+      </p>
+
+      <p class="note">
+        🧠 The hash is read on load, so <code>#2</code> loads project 2, and so on.<br />
+        🐹 Without a hash, it falls back to the root app.
+      </p>
+    </div>
+
+    <script>
+      const frame = document.getElementById("frame");
+      const current = document.getElementById("current");
+      const slugButtons = document.querySelectorAll(".slug");
+
+      // 🔗 read slug from URL (or default #1)
+      function currentSlug() {
+        return window.location.hash || "#1";
+      }
+
+      // 🎯 set the iframe + highlight the active button
+      function applySlug(slug) {
+        frame.src = "./" + slug;
+        current.textContent = slug || "(root)";
+
+        slugButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.slug === slug);
+        });
+      }
+
+      // 🖱️ click a slug button
+      slugButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slug = btn.dataset.slug;
+          // update the page URL (slug changing! 🔗)
+          history.replaceState(null, "", slug || window.location.pathname);
+          applySlug(slug);
+        });
+      });
+
+      // 👂 react to manual hash changes
+      window.addEventListener("hashchange", () => {
+        applySlug(currentSlug());
+      });
+
+      // 🟢 boot
+      applySlug(currentSlug());
+    </script>
+  </body>
+</html>
