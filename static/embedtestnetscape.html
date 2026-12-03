@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🐹 EasyCoding — Netscape Embed Test (Real)</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      background: #c0c0c0;
+      padding: 20px;
+      color: #000;
+    }
+    .box {
+      background: #fff;
+      border: 3px ridge #808080;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { font-family: Arial, sans-serif; color: #000080; font-size: 1.3rem; }
+    .embed-area {
+      border: 2px inset #808080;
+      background: #000;
+      height: 300px;
+      margin: 16px 0;
+    }
+    .fallback {
+      background: #ffcccc;
+      border: 2px solid #cc0000;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+    }
+    code {
+      background: #eee;
+      border: 1px solid #808080;
+      padding: 1px 5px;
+      font-family: "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🐹 EasyCoding — Real Netscape EMBED Test</h1>
+  <p>This uses the actual <code>&lt;embed&gt;</code> syntax that Netscape Navigator 4.x understood for NPAPI plugins (Java Applet example).</p>
+
+  <div class="embed-area">
+    <!-- 🦕 REAL NETSCAPE EMBED SYNTAX (will silently fail on modern browsers) -->
+    <embed
+      type="application/x-java-applet;jpi-version=1.4"
+      width="100%"
+      height="100%"
+      code="EasyCodingApplet.class"
+      codebase="/EasyCoding/classes/"
+      pluginspage="http://java.sun.com/jpi/plugin-install.html"
+      align="baseline"
+    >
+      <!-- 🛟 FALLBACK for browsers that don't support EMBED or fail to load the plugin -->
+      <noembed>
+        <div class="fallback">
+          <strong>🦕 Netscape Navigator required for EMBED content.</strong><br><br>
+          This page attempted to load a Java Applet via the Netscape Plugin API (NPAPI).<br>
+          NPAPI has been removed from all modern browsers (Chrome 45+, Firefox 52+, Edge, Safari 12+).<br><br>
+          <strong>EasyCoding still works!</strong> 👉 <a href="/EasyCoding/">Open the modern app</a>
+        </div>
+      </noembed>
+    </embed>
+  </div>
+
+  <p><strong>Why this fails today:</strong> The <code>type="application/x-java-applet"</code> triggers a lookup for the Java Plugin via NPAPI. Modern browsers ignore it completely—no error, no prompt, just blank space. The <code>&lt;noembed&gt;</code> content only shows if the browser does not support the <code>&lt;embed&gt;</code> tag itself (which basically no browser today qualifies for).</p>
+
+  <p><strong>To actually see the fallback:</strong> Open this file in a browser, and then open DevTools. You'll see the embed element is present but renders nothing. The fallback inside <code>&lt;noembed&gt;</code> is <em>not</em> shown by modern browsers because they "support" the embed tag syntactically—they just can't run NPAPI plugins.</p>
+
+  <hr>
+  <p style="font-size: 0.8rem; color: #666;">
+    🐹 EasyCoding — NPAPI nostalgia test. Best viewed in Netscape Navigator 4.0 at 800×600.
+  </p>
+</div>
+
+</body>
+</html>
